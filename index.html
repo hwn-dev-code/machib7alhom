@@ -1,0 +1,1590 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MACHIB7ALHOM — NIGHT SHIFT DROP 01</title>
+  <meta name="description" content="Hoodie Night Shift — ماشي بحالهم. Coupe Oversize, Coton Lourd. 299 DH. Livraison partout au Maroc." />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@700;900&family=JetBrains+Mono:wght@400;600;700&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg: #070709;
+      --surface: #111115;
+      --surface-2: #18181e;
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f4f1ea;
+      --muted: #9898a6;
+      --red: #e6392e;
+      --red-glow: rgba(230, 57, 46, 0.35);
+      --ok: #22c55e;
+      --whatsapp: #25d366;
+      --whatsapp-hover: #1ebe5d;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      line-height: 1.5;
+      overflow-x: hidden;
+      padding-bottom: 88px;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.03;
+      background-image: radial-gradient(#ffffff 0.7px, transparent 0.7px);
+      background-size: 16px 16px;
+    }
+
+    .mono {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .arabic {
+      font-family: 'Cairo', sans-serif;
+      direction: rtl;
+    }
+
+    /* Announcement Marquee */
+    .marquee {
+      background: var(--red);
+      color: #fff;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 8px 0;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+    }
+
+    .marquee-track {
+      display: inline-block;
+      animation: scrollText 24s linear infinite;
+    }
+
+    @keyframes scrollText {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* Navbar */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(7, 7, 9, 0.82);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-logo {
+      width: 26px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-weight: 800;
+      font-size: 17px;
+      letter-spacing: 0.12em;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+    }
+
+    .nav-cta {
+      background: var(--text);
+      color: #070709 !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700;
+    }
+
+    .nav-cta:hover {
+      background: var(--red);
+      color: #fff !important;
+    }
+
+    /* Main Container */
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 32px 20px 64px;
+    }
+
+    .product-grid {
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 44px;
+      align-items: start;
+    }
+
+    /* Gallery Column */
+    .gallery-wrapper {
+      position: sticky;
+      top: 84px;
+    }
+
+    .main-image-box {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+
+    .main-image-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: opacity 0.25s ease, transform 0.5s ease;
+    }
+
+    .main-image-box:hover img {
+      transform: scale(1.02);
+    }
+
+    .img-badge-top {
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      background: rgba(7, 7, 9, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 11px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .pulse-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--red);
+      box-shadow: 0 0 10px var(--red);
+    }
+
+    .img-counter {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      background: rgba(7, 7, 9, 0.72);
+      backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 6px 11px;
+      border-radius: 999px;
+      font-size: 11px;
+    }
+
+    .gallery-nav {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      background: rgba(7, 7, 9, 0.65);
+      backdrop-filter: blur(8px);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.2s, border-color 0.2s;
+    }
+
+    .gallery-nav:hover {
+      background: var(--red);
+      border-color: var(--red);
+    }
+
+    .gallery-prev { left: 12px; }
+    .gallery-next { right: 12px; }
+
+    .thumbs-grid {
+      display: grid;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .thumb-btn {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: 10px;
+      overflow: hidden;
+      border: 2px solid transparent;
+      background: var(--surface);
+      cursor: pointer;
+      padding: 0;
+      opacity: 0.58;
+      transition: all 0.2s ease;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-btn:hover {
+      opacity: 0.9;
+    }
+
+    .thumb-btn.active {
+      opacity: 1;
+      border-color: var(--red);
+      box-shadow: 0 0 16px var(--red-glow);
+    }
+
+    /* Info Column */
+    .product-info {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+    }
+
+    .drop-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      color: var(--red);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .product-title {
+      font-size: clamp(28px, 3.6vw, 40px);
+      font-weight: 800;
+      line-height: 1.08;
+      letter-spacing: -0.02em;
+      margin-bottom: 6px;
+    }
+
+    .product-subtitle {
+      font-size: 24px;
+      font-weight: 900;
+      color: var(--text);
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+      padding: 16px 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 22px;
+      flex-wrap: wrap;
+    }
+
+    .price-current {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 32px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .price-old {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 16px;
+      color: var(--muted);
+      text-decoration: line-through;
+    }
+
+    .cod-badge {
+      margin-left: auto;
+      background: rgba(37, 211, 102, 0.12);
+      color: #4ade80;
+      border: 1px solid rgba(37, 211, 102, 0.25);
+      padding: 5px 10px;
+      border-radius: 999px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+    }
+
+    /* Specs Pills */
+    .specs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 24px;
+    }
+
+    .spec-pill {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #d4d4de;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .spec-pill span {
+      color: var(--red);
+      font-weight: 700;
+    }
+
+    /* Labels */
+    .section-label {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+    }
+
+    .size-guide-btn {
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      text-decoration: underline;
+      cursor: pointer;
+    }
+
+    .size-guide-btn:hover {
+      color: var(--red);
+    }
+
+    /* Sizes */
+    .sizes-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .size-btn {
+      height: 48px;
+      background: var(--surface-2);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .size-btn:hover {
+      border-color: rgba(255, 255, 255, 0.4);
+    }
+
+    .size-btn.active {
+      background: var(--red);
+      border-color: var(--red);
+      color: #fff;
+      box-shadow: 0 0 18px var(--red-glow);
+    }
+
+    /* Quantity row */
+    .qty-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 22px;
+    }
+
+    .qty-box {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .qty-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 18px;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .qty-btn:hover {
+      background: rgba(255, 255, 255, 0.16);
+    }
+
+    .qty-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-weight: 700;
+      font-size: 15px;
+      min-width: 20px;
+      text-align: center;
+    }
+
+    /* Checkout Form Fields */
+    .delivery-box {
+      background: rgba(255, 255, 255, 0.02);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 18px;
+    }
+
+    .delivery-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+    }
+
+    .delivery-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .form-progress {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .form-progress.ready {
+      color: var(--ok);
+      font-weight: 700;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .field-group.full {
+      grid-column: 1 / -1;
+    }
+
+    .field-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: #c5c5d2;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .field-label .req {
+      color: var(--red);
+    }
+
+    .field-label .opt {
+      color: var(--muted);
+      font-size: 10px;
+    }
+
+    .field-input {
+      width: 100%;
+      height: 44px;
+      background: var(--surface-2);
+      border: 1.5px solid var(--border);
+      border-radius: 10px;
+      padding: 0 13px;
+      color: var(--text);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .field-input:focus {
+      border-color: rgba(255, 255, 255, 0.45);
+    }
+
+    .field-input::placeholder {
+      color: #646473;
+    }
+
+    .field-input.is-invalid {
+      border-color: var(--red);
+      box-shadow: 0 0 0 3px rgba(230, 57, 46, 0.16);
+    }
+
+    .field-input.is-valid {
+      border-color: var(--ok);
+      box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.12);
+    }
+
+    .error-msg {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10.5px;
+      color: #ff6b63;
+      min-height: 15px;
+      display: none;
+    }
+
+    .error-msg.visible {
+      display: block;
+    }
+
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      20%, 60% { transform: translateX(-5px); }
+      40%, 80% { transform: translateX(5px); }
+    }
+
+    .shake {
+      animation: shake 0.35s ease;
+    }
+
+    /* WhatsApp Primary CTA */
+    .whatsapp-btn {
+      width: 100%;
+      padding: 17px 20px;
+      border: none;
+      border-radius: 12px;
+      background: var(--whatsapp);
+      color: #041f0e;
+      font-family: 'Syne', sans-serif;
+      font-weight: 800;
+      font-size: 16px;
+      letter-spacing: 0.03em;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      transition: transform 0.15s ease, background 0.2s ease, box-shadow 0.2s ease, opacity 0.2s ease;
+      box-shadow: 0 10px 28px rgba(37, 211, 102, 0.28);
+    }
+
+    .whatsapp-btn:hover:not(.is-locked) {
+      background: var(--whatsapp-hover);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 34px rgba(37, 211, 102, 0.38);
+    }
+
+    .whatsapp-btn.is-locked {
+      background: #23232b;
+      color: #8c8c9c;
+      box-shadow: none;
+      border: 1px solid var(--border);
+    }
+
+    .whatsapp-btn svg {
+      width: 22px;
+      height: 22px;
+      fill: currentColor;
+    }
+
+    .helper-note {
+      text-align: center;
+      margin-top: 12px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .helper-note.warning {
+      color: #ff6b63;
+    }
+
+    /* Trust Strip */
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .trust-item strong {
+      display: block;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .trust-item span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      color: var(--muted);
+    }
+
+    /* Lookbook Section */
+    .lookbook-section {
+      margin-top: 80px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-bottom: 26px;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .section-head h2 {
+      font-size: clamp(24px, 3.2vw, 36px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .section-head p {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+    }
+
+    .lookbook-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+    }
+
+    .look-card {
+      position: relative;
+      aspect-ratio: 3 / 4;
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      cursor: pointer;
+    }
+
+    .look-card img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.55s ease;
+    }
+
+    .look-card:hover img {
+      transform: scale(1.05);
+    }
+
+    .look-caption {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 18px 14px 14px;
+      background: linear-gradient(to top, rgba(7, 7, 9, 0.88), transparent);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 11px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 36px 20px;
+      text-align: center;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    footer strong {
+      color: var(--text);
+    }
+
+    /* Sticky Mobile Bar */
+    .mobile-sticky {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 150;
+      background: rgba(11, 11, 15, 0.95);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      padding: 12px 16px;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .mobile-sticky-info {
+      font-family: 'JetBrains Mono', monospace;
+    }
+
+    .mobile-sticky-price {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .mobile-sticky-meta {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .mobile-sticky .whatsapp-btn {
+      width: auto;
+      padding: 12px 18px;
+      font-size: 13px;
+      box-shadow: none;
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 300;
+      background: rgba(0, 0, 0, 0.84);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      max-width: 480px;
+      width: 100%;
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 14px;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: #fff;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .size-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 16px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 12px;
+    }
+
+    .size-table th,
+    .size-table td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+
+    .size-table th {
+      color: var(--red);
+      text-transform: uppercase;
+    }
+
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 88vh;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    @media (max-width: 920px) {
+      .product-grid {
+        grid-template-columns: 1fr;
+        gap: 24px;
+      }
+
+      .gallery-wrapper {
+        position: static;
+      }
+
+      .lookbook-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 600px) {
+      .nav-links a:not(.nav-cta) {
+        display: none;
+      }
+
+      .product-info {
+        padding: 20px;
+      }
+
+      .thumbs-grid {
+        gap: 6px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .mobile-sticky {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Marquee -->
+  <div class="marquee">
+    <div class="marquee-track">
+      NIGHT SHIFT DROP 01 &nbsp;•&nbsp; 299 DH &nbsp;•&nbsp; LIVRAISON PARTOUT AU MAROC &nbsp;•&nbsp; PAIEMENT À LA LIVRAISON &nbsp;•&nbsp; ماشي بحالهم &nbsp;•&nbsp;
+      NIGHT SHIFT DROP 01 &nbsp;•&nbsp; 299 DH &nbsp;•&nbsp; LIVRAISON PARTOUT AU MAROC &nbsp;•&nbsp; PAIEMENT À LA LIVRAISON &nbsp;•&nbsp; ماشي بحالهم &nbsp;•&nbsp;
+    </div>
+  </div>
+
+  <!-- Navbar -->
+  <header>
+    <div class="nav-container">
+      <a href="#" class="brand">
+        <svg class="brand-logo" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="20" y="3" width="11" height="11" transform="rotate(45 20 3)" fill="#E6392E" />
+          <rect x="11" y="18" width="11" height="11" transform="rotate(45 11 18)" fill="#E6392E" />
+          <rect x="29" y="18" width="11" height="11" transform="rotate(45 29 18)" fill="#E6392E" />
+        </svg>
+        <span class="brand-name">MACHIB7ALHOM</span>
+      </a>
+
+      <nav class="nav-links">
+        <a href="#drop">Drop 01</a>
+        <a href="#lookbook">Lookbook</a>
+        <a href="#order-box" class="nav-cta">299 DH</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Main Product Section -->
+  <main class="container" id="drop">
+    <div class="product-grid">
+
+      <!-- Left: Image Gallery -->
+      <div class="gallery-wrapper">
+        <div class="main-image-box" id="mainImageBox" title="Cliquer pour agrandir">
+          <img id="mainImage" src="" alt="Hoodie Machib7alhom Night Shift" />
+          <div class="img-badge-top mono">
+            <span class="pulse-dot"></span>
+            <span id="imageLabel">HOMME • FACE</span>
+          </div>
+          <div class="img-counter mono" id="imageCounter">01 / 06</div>
+
+          <button class="gallery-nav gallery-prev" id="prevBtn" aria-label="Image précédente">&#8249;</button>
+          <button class="gallery-nav gallery-next" id="nextBtn" aria-label="Image suivante">&#8250;</button>
+        </div>
+
+        <div class="thumbs-grid" id="thumbsGrid"></div>
+      </div>
+
+      <!-- Right: Order Box -->
+      <section class="product-info" id="order-box">
+        <div class="drop-tag mono">● NIGHT SHIFT — DROP 01</div>
+        <h1 class="product-title">HOODIE OVERSIZE</h1>
+        <div class="product-subtitle">
+          <span class="arabic">ماشي بحالهم</span>
+          <span class="mono" style="font-size: 12px; color: var(--muted); font-weight: 600;">WASHED CHARCOAL</span>
+        </div>
+
+        <div class="price-row">
+          <span class="price-current">299 DH</span>
+          <span class="price-old">399 DH</span>
+          <span class="cod-badge">Paiement à la livraison</span>
+        </div>
+
+        <div class="specs-grid">
+          <div class="spec-pill"><span>◆</span> Coton Lourd Oversize</div>
+          <div class="spec-pill"><span>◆</span> Coupe Unisexe (H/F)</div>
+          <div class="spec-pill"><span>◆</span> Broderie 3D Poitrine</div>
+          <div class="spec-pill"><span>◆</span> Print Dos Haute Qualité</div>
+        </div>
+
+        <!-- Size Selection -->
+        <div class="section-label">
+          <span>1. Choisir la taille : <strong id="selectedSizeText" style="color: var(--text);">L</strong></span>
+          <button type="button" class="size-guide-btn" id="openSizeGuide">Guide des tailles</button>
+        </div>
+
+        <div class="sizes-grid" id="sizesGrid">
+          <button type="button" class="size-btn" data-size="S">S</button>
+          <button type="button" class="size-btn" data-size="M">M</button>
+          <button type="button" class="size-btn active" data-size="L">L</button>
+          <button type="button" class="size-btn" data-size="XL">XL</button>
+          <button type="button" class="size-btn" data-size="XXL">XXL</button>
+        </div>
+
+        <!-- Quantity -->
+        <div class="qty-row">
+          <div>
+            <div class="mono" style="font-size: 11px; color: var(--muted); text-transform: uppercase;">Quantité</div>
+            <div class="mono" style="font-size: 15px; font-weight: 700;">Total : <span id="totalPriceText" style="color: var(--red);">299 DH</span></div>
+          </div>
+          <div class="qty-box">
+            <button type="button" class="qty-btn" id="qtyMinus" aria-label="Diminuer">−</button>
+            <span class="qty-val" id="qtyVal">1</span>
+            <button type="button" class="qty-btn" id="qtyPlus" aria-label="Augmenter">+</button>
+          </div>
+        </div>
+
+        <!-- Delivery Details Form (Strictly Validated) -->
+        <form id="orderForm" class="delivery-box" novalidate>
+          <div class="delivery-header">
+            <span class="delivery-title">2. Infos de livraison</span>
+            <span class="form-progress" id="formProgress">0 / 4 champs valides</span>
+          </div>
+
+          <div class="form-grid">
+            <!-- Full Name -->
+            <div class="field-group full">
+              <label for="customerName" class="field-label">
+                <span>Nom complet <span class="req">*</span></span>
+              </label>
+              <input type="text" id="customerName" class="field-input" placeholder="Ex: Youssef Benali" autocomplete="name" required />
+              <span class="error-msg" id="errName"></span>
+            </div>
+
+            <!-- Phone -->
+            <div class="field-group">
+              <label for="customerPhone" class="field-label">
+                <span>Téléphone / WhatsApp <span class="req">*</span></span>
+              </label>
+              <input type="tel" id="customerPhone" class="field-input" placeholder="06 XX XX XX XX" autocomplete="tel" required />
+              <span class="error-msg" id="errPhone"></span>
+            </div>
+
+            <!-- City -->
+            <div class="field-group">
+              <label for="customerCity" class="field-label">
+                <span>Ville <span class="req">*</span></span>
+              </label>
+              <input type="text" id="customerCity" class="field-input" list="moroccoCities" placeholder="Ex: Rabat, Casa..." autocomplete="address-level2" required />
+              <datalist id="moroccoCities">
+                <option value="Casablanca"></option>
+                <option value="Rabat"></option>
+                <option value="Salé"></option>
+                <option value="Témara"></option>
+                <option value="Tanger"></option>
+                <option value="Marrakech"></option>
+                <option value="Fès"></option>
+                <option value="Meknès"></option>
+                <option value="Agadir"></option>
+                <option value="Oujda"></option>
+                <option value="Kénitra"></option>
+                <option value="Tétouan"></option>
+                <option value="Mohammedia"></option>
+                <option value="El Jadida"></option>
+                <option value="Béni Mellal"></option>
+                <option value="Nador"></option>
+                <option value="Safi"></option>
+                <option value="Settat"></option>
+                <option value="Khouribga"></option>
+                <option value="Berkane"></option>
+                <option value="Taza"></option>
+                <option value="Larache"></option>
+                <option value="Essaouira"></option>
+                <option value="Al Hoceima"></option>
+                <option value="Ouarzazate"></option>
+                <option value="Laâyoune"></option>
+                <option value="Dakhla"></option>
+              </datalist>
+              <span class="error-msg" id="errCity"></span>
+            </div>
+
+            <!-- Full Address -->
+            <div class="field-group full">
+              <label for="customerAddress" class="field-label">
+                <span>Adresse complète (Quartier, Rue, N°) <span class="req">*</span></span>
+              </label>
+              <input type="text" id="customerAddress" class="field-input" placeholder="Ex: Hay Agdal, Rue Oued Ziz, Imm 12" autocomplete="street-address" required />
+              <span class="error-msg" id="errAddress"></span>
+            </div>
+
+            <!-- Optional Note -->
+            <div class="field-group full">
+              <label for="customerNote" class="field-label">
+                <span>Remarque pour le livreur</span>
+                <span class="opt">Optionnel</span>
+              </label>
+              <input type="text" id="customerNote" class="field-input" placeholder="Ex: Appeler après 17h" />
+            </div>
+          </div>
+        </form>
+
+        <!-- Direct WhatsApp Order Button -->
+        <button type="button" class="whatsapp-btn is-locked" id="orderWhatsappBtn">
+          <svg viewBox="0 0 32 32" aria-hidden="true">
+            <path d="M16.002 3C8.82 3 3 8.82 3 16c0 2.29.6 4.52 1.74 6.49L3 29l6.71-1.76A12.94 12.94 0 0 0 16 29c7.18 0 13-5.82 13-13S23.18 3 16.002 3zm0 23.67c-1.99 0-3.94-.54-5.64-1.56l-.4-.24-3.98 1.04 1.06-3.88-.26-.42A10.62 10.62 0 0 1 5.33 16c0-5.88 4.79-10.67 10.67-10.67 5.88 0 10.67 4.79 10.67 10.67 0 5.88-4.79 10.67-10.67 10.67zm5.85-7.99c-.32-.16-1.9-.94-2.19-1.04-.29-.11-.51-.16-.72.16-.21.32-.83 1.04-1.02 1.26-.19.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.19-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.19.21-.32.32-.53.11-.21.05-.4-.03-.56-.08-.16-.72-1.74-.99-2.38-.26-.62-.53-.54-.72-.55h-.62c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.67 0 1.58 1.15 3.1 1.31 3.31.16.21 2.26 3.45 5.47 4.84.76.33 1.36.53 1.82.68.77.24 1.46.21 2.01.13.61-.09 1.9-.78 2.17-1.53.27-.75.27-1.39.19-1.53-.08-.13-.29-.21-.61-.37z"/>
+          </svg>
+          <span id="ctaText">REMPLIR LES INFOS POUR COMMANDER</span>
+        </button>
+
+        <p class="helper-note" id="helperNote">Remplissez vos infos de livraison réelles pour débloquer la commande WhatsApp.</p>
+
+        <div class="trust-strip">
+          <div class="trust-item">
+            <strong>24H — 48H</strong>
+            <span>Livraison Maroc</span>
+          </div>
+          <div class="trust-item">
+            <strong>CASH ON DELIVERY</strong>
+            <span>Paiement à la réception</span>
+          </div>
+          <div class="trust-item">
+            <strong>STOCK LIMITÉ</strong>
+            <span>Drop 01 Night Shift</span>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- Lookbook Section -->
+    <section class="lookbook-section" id="lookbook">
+      <div class="section-head">
+        <div>
+          <p>NIGHT SHIFT GALLERY</p>
+          <h2>THE LOOKBOOK</h2>
+        </div>
+        <p class="arabic" style="font-size: 20px; color: var(--text);">ماشي بحالهم</p>
+      </div>
+
+      <div class="lookbook-grid" id="lookbookGrid"></div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p><strong>MACHIB7ALHOM</strong> — NIGHT SHIFT DROP 01 • © 2026</p>
+    <p style="margin-top: 6px;">WhatsApp : <strong>06 75 42 46 57</strong></p>
+  </footer>
+
+  <!-- Mobile Sticky Bottom Bar -->
+  <div class="mobile-sticky">
+    <div class="mobile-sticky-info">
+      <div class="mobile-sticky-price" id="mobilePrice">299 DH</div>
+      <div class="mobile-sticky-meta">Taille : <strong id="mobileSize" style="color: var(--text);">L</strong> • Qty: <strong id="mobileQty" style="color: var(--text);">1</strong></div>
+    </div>
+    <button type="button" class="whatsapp-btn is-locked" id="mobileWhatsappBtn">
+      COMMANDER
+    </button>
+  </div>
+
+  <!-- Size Guide Modal -->
+  <div class="modal-backdrop" id="sizeModal">
+    <div class="modal-card">
+      <button type="button" class="modal-close" id="closeSizeModal" aria-label="Fermer">×</button>
+      <h3 style="font-size: 20px; margin-bottom: 4px;">GUIDE DES TAILLES</h3>
+      <p class="mono" style="font-size: 11px; color: var(--muted);">Coupe Oversize — Prenez votre taille habituelle</p>
+
+      <table class="size-table">
+        <thead>
+          <tr>
+            <th>Taille</th>
+            <th>Longueur (cm)</th>
+            <th>Largeur (cm)</th>
+            <th>Taille conseillée</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>S</strong></td><td>68</td><td>56</td><td>1m60 — 1m70</td></tr>
+          <tr><td><strong>M</strong></td><td>71</td><td>59</td><td>1m70 — 1m77</td></tr>
+          <tr><td><strong>L</strong></td><td>74</td><td>62</td><td>1m77 — 1m84</td></tr>
+          <tr><td><strong>XL</strong></td><td>77</td><td>65</td><td>1m84 — 1m90</td></tr>
+          <tr><td><strong>XXL</strong></td><td>80</td><td>68</td><td>1m90+ / Très Oversize</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- Lightbox Modal -->
+  <div class="modal-backdrop" id="lightboxModal">
+    <button type="button" class="modal-close" id="closeLightbox" style="top: 20px; right: 20px;">×</button>
+    <img id="lightboxImg" class="lightbox-img" src="" alt="Zoom Hoodie Machib7alhom" />
+  </div>
+
+  <script>
+    // === CONFIGURATION ===
+    const WHATSAPP_NUMBER = "212675424657"; // 0675424657
+    const UNIT_PRICE = 299;
+
+    // Exact GitHub filenames
+    const GALLERY_IMAGES = [
+      { file: "hoodie boy mn gdam.jpeg",  label: "HOMME • FACE" },
+      { file: "hoodie boy mn loor.jpeg",  label: "HOMME • DOS" },
+      { file: "hoodie girl mn 9dam.jpeg", label: "FEMME • FACE" },
+      { file: "hoodie girl mn loor.jpeg", label: "FEMME • DOS" },
+      { file: "hoodie mtwi mn gdam.jpeg", label: "DÉTAIL • BRODERIE" },
+      { file: "hoodie mtwi mn lour.jpeg", label: "DÉTAIL • CALLIGRAPHIE" }
+    ];
+
+    // === STATE ===
+    let currentIndex = 0;
+    let selectedSize = "L";
+    let quantity = 1;
+
+    // === DOM ELEMENTS ===
+    const mainImage = document.getElementById("mainImage");
+    const imageLabel = document.getElementById("imageLabel");
+    const imageCounter = document.getElementById("imageCounter");
+    const thumbsGrid = document.getElementById("thumbsGrid");
+    const lookbookGrid = document.getElementById("lookbookGrid");
+    const selectedSizeText = document.getElementById("selectedSizeText");
+    const totalPriceText = document.getElementById("totalPriceText");
+    const qtyVal = document.getElementById("qtyVal");
+    const ctaText = document.getElementById("ctaText");
+    const orderBtn = document.getElementById("orderWhatsappBtn");
+    const mobileBtn = document.getElementById("mobileWhatsappBtn");
+    const helperNote = document.getElementById("helperNote");
+    const formProgress = document.getElementById("formProgress");
+    const mobilePrice = document.getElementById("mobilePrice");
+    const mobileSize = document.getElementById("mobileSize");
+    const mobileQty = document.getElementById("mobileQty");
+
+    const fields = {
+      name:    { input: document.getElementById("customerName"),    err: document.getElementById("errName") },
+      phone:   { input: document.getElementById("customerPhone"),   err: document.getElementById("errPhone") },
+      city:    { input: document.getElementById("customerCity"),    err: document.getElementById("errCity") },
+      address: { input: document.getElementById("customerAddress"), err: document.getElementById("errAddress") }
+    };
+
+    // === GALLERY RENDER ===
+    function updateGallery(index) {
+      currentIndex = (index + GALLERY_IMAGES.length) % GALLERY_IMAGES.length;
+      const item = GALLERY_IMAGES[currentIndex];
+      mainImage.style.opacity = "0.25";
+      setTimeout(() => {
+        mainImage.src = encodeURI("./" + item.file);
+        mainImage.alt = "Hoodie Machib7alhom - " + item.label;
+        imageLabel.textContent = item.label;
+        imageCounter.textContent = `0${currentIndex + 1} / 0${GALLERY_IMAGES.length}`;
+        mainImage.style.opacity = "1";
+      }, 100);
+
+      document.querySelectorAll(".thumb-btn").forEach((btn, idx) => {
+        btn.classList.toggle("active", idx === currentIndex);
+      });
+    }
+
+    GALLERY_IMAGES.forEach((item, idx) => {
+      const encodedSrc = encodeURI("./" + item.file);
+
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "thumb-btn" + (idx === 0 ? " active" : "");
+      btn.innerHTML = `<img src="${encodedSrc}" alt="${item.label}" loading="lazy" />`;
+      btn.addEventListener("click", () => updateGallery(idx));
+      thumbsGrid.appendChild(btn);
+
+      const card = document.createElement("div");
+      card.className = "look-card";
+      card.innerHTML = `
+        <img src="${encodedSrc}" alt="${item.label}" loading="lazy" />
+        <div class="look-caption">
+          <span>${item.label}</span>
+          <span>0${idx + 1}</span>
+        </div>
+      `;
+      card.addEventListener("click", () => openLightbox(encodedSrc));
+      lookbookGrid.appendChild(card);
+    });
+
+    updateGallery(0);
+
+    document.getElementById("prevBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      updateGallery(currentIndex - 1);
+    });
+
+    document.getElementById("nextBtn").addEventListener("click", (e) => {
+      e.stopPropagation();
+      updateGallery(currentIndex + 1);
+    });
+
+    // === SMART LOGICAL VALIDATION ===
+    const BANNED_FAKE_WORDS = [
+      "test", "testing", "azerty", "qwerty", "asdf", "asdfg",
+      "qsdf", "wxcv", "zxcv", "fake", "none", "null", "admin",
+      "user", "xxx", "zzz", "hhh", "lol", "abc", "abcd", "1234", "flan"
+    ];
+
+    function looksLikeGibberish(str) {
+      const clean = str.toLowerCase().replace(/\s+/g, "");
+      if (!clean) return true;
+      // 4 identical characters in a row (e.g. aaaa, hhhh)
+      if (/(.)\1{3,}/.test(clean)) return true;
+      // Very few unique chars in long text (e.g. abababab)
+      const uniqueCount = new Set(clean.split("")).size;
+      if (clean.length >= 6 && uniqueCount <= 2) return true;
+      // Exact banned fake word
+      const words = str.toLowerCase().trim().split(/\s+/);
+      if (words.some(w => BANNED_FAKE_WORDS.includes(w))) return true;
+      return false;
+    }
+
+    function validateName(val) {
+      const v = val.trim().replace(/\s+/g, " ");
+      if (!v) return "Entrez votre nom complet (Prénom et Nom).";
+      // Only Arabic/Latin letters, spaces, hyphens, apostrophes
+      if (!/^[\u0600-\u06FFa-zA-ZÀ-ÿ\s'-]+$/.test(v)) {
+        return "Le nom ne doit contenir que des lettres (sans chiffres).";
+      }
+      const parts = v.split(" ").filter(p => p.length >= 2);
+      if (parts.length < 2) {
+        return "Écrivez votre Prénom ET votre Nom (ex: Amine Alami).";
+      }
+      if (v.length < 5 || looksLikeGibberish(v)) {
+        return "Veuillez entrer un vrai nom et prénom.";
+      }
+      return "";
+    }
+
+    function validatePhone(val) {
+      const cleaned = val.replace(/[\s().-]/g, "");
+      if (!cleaned) return "Entrez votre numéro de téléphone marocain.";
+
+      // Accept 06/07/05 + 8 digits OR +212/00212/212 + 6/7/5 + 8 digits
+      const match = cleaned.match(/^(?:0|\+212|00212|212)([567]\d{8})$/);
+      if (!match) {
+        return "Numéro invalide. Ex: 06 12 34 56 78 ou +212 6...";
+      }
+
+      const national9 = match[1]; // e.g. 612345678
+      const rest8 = national9.slice(1);
+
+      // Block fake sequential or repeated numbers
+      const fakePatterns = [
+        "00000000", "11111111", "22222222", "33333333", "44444444",
+        "55555555", "66666666", "77777777", "88888888", "99999999",
+        "12345678", "87654321", "01234567", "98765432"
+      ];
+      if (fakePatterns.includes(rest8) || new Set(rest8.split("")).size <= 2) {
+        return "Ce numéro semble faux. Entrez un vrai numéro joignable.";
+      }
+      return "";
+    }
+
+    function validateCity(val) {
+      const v = val.trim().replace(/\s+/g, " ");
+      if (!v) return "Indiquez votre ville.";
+      if (!/^[\u0600-\u06FFa-zA-ZÀ-ÿ\s'-]{3,40}$/.test(v)) {
+        return "Nom de ville invalide (lettres uniquement, min 3 caractères).";
+      }
+      if (looksLikeGibberish(v)) {
+        return "Veuillez entrer une vraie ville au Maroc (ex: Rabat, Casa).";
+      }
+      return "";
+    }
+
+    function validateAddress(val) {
+      const v = val.trim().replace(/\s+/g, " ");
+      if (!v) return "Entrez votre adresse complète pour le livreur.";
+      const lettersOnly = v.replace(/[^a-zA-ZÀ-ÿ\u0600-\u06FF]/g, "");
+      if (v.length < 10 || lettersOnly.length < 6) {
+        return "Adresse trop courte (ajoutez le quartier, rue ou repère).";
+      }
+      const words = v.split(" ").filter(w => w.length >= 2);
+      if (words.length < 2) {
+        return "Précisez le quartier et la rue (ex: Hay Riad, Rue 4).";
+      }
+      if (looksLikeGibberish(v)) {
+        return "Veuillez saisir une adresse réelle et compréhensible.";
+      }
+      return "";
+    }
+
+    const validators = {
+      name: validateName,
+      phone: validatePhone,
+      city: validateCity,
+      address: validateAddress
+    };
+
+    function checkField(key, showUI = true) {
+      const { input, err } = fields[key];
+      const errorText = validators[key](input.value);
+      const isValid = errorText === "";
+
+      if (showUI) {
+        input.classList.toggle("is-valid", isValid);
+        input.classList.toggle("is-invalid", !isValid);
+        err.textContent = errorText;
+        err.classList.toggle("visible", !isValid);
+      }
+      return isValid;
+    }
+
+    function updateFormStatus(showErrors = false) {
+      let validCount = 0;
+      let firstInvalidInput = null;
+
+      Object.keys(fields).forEach((key) => {
+        const hasTouched = fields[key].input.dataset.touched === "true";
+        const ok = checkField(key, showErrors || hasTouched);
+        if (ok) {
+          validCount++;
+        } else if (!firstInvalidInput) {
+          firstInvalidInput = fields[key].input;
+        }
+      });
+
+      const allValid = validCount === 4;
+      const total = UNIT_PRICE * quantity;
+
+      formProgress.textContent = allValid
+        ? "✓ Prêt à commander"
+        : `${validCount} / 4 champs valides`;
+      formProgress.classList.toggle("ready", allValid);
+
+      orderBtn.classList.toggle("is-locked", !allValid);
+      mobileBtn.classList.toggle("is-locked", !allValid);
+
+      if (allValid) {
+        ctaText.textContent = `COMMANDER SUR WHATSAPP • ${total} DH`;
+        helperNote.textContent = "Tout est bon ! Cliquez pour envoyer votre commande prête sur WhatsApp.";
+        helperNote.classList.remove("warning");
+      } else {
+        ctaText.textContent = `COMMANDER SUR WHATSAPP • ${total} DH`;
+        if (showErrors) {
+          helperNote.textContent = "Veuillez corriger les champs en rouge avant de commander.";
+          helperNote.classList.add("warning");
+        }
+      }
+
+      return { allValid, firstInvalidInput };
+    }
+
+    // Live validation listeners
+    Object.keys(fields).forEach((key) => {
+      const input = fields[key].input;
+      input.addEventListener("blur", () => {
+        input.dataset.touched = "true";
+        updateFormStatus(false);
+      });
+      input.addEventListener("input", () => {
+        if (input.dataset.touched === "true" || input.value.trim().length > 2) {
+          input.dataset.touched = "true";
+          updateFormStatus(false);
+        } else {
+          updateFormStatus(false);
+        }
+      });
+    });
+
+    // === SIZE & QUANTITY ===
+    function updateTotals() {
+      const total = UNIT_PRICE * quantity;
+      qtyVal.textContent = quantity;
+      selectedSizeText.textContent = selectedSize;
+      totalPriceText.textContent = `${total} DH`;
+      mobilePrice.textContent = `${total} DH`;
+      mobileSize.textContent = selectedSize;
+      mobileQty.textContent = quantity;
+      updateFormStatus(false);
+    }
+
+    document.querySelectorAll(".size-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".size-btn").forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        selectedSize = btn.dataset.size;
+        updateTotals();
+      });
+    });
+
+    document.getElementById("qtyMinus").addEventListener("click", () => {
+      if (quantity > 1) {
+        quantity--;
+        updateTotals();
+      }
+    });
+
+    document.getElementById("qtyPlus").addEventListener("click", () => {
+      if (quantity < 10) {
+        quantity++;
+        updateTotals();
+      }
+    });
+
+    // === WHATSAPP ORDER (BLOCKED UNTIL 100% VALID) ===
+    function handleOrderSubmit() {
+      Object.keys(fields).forEach(k => fields[k].input.dataset.touched = "true");
+      const { allValid, firstInvalidInput } = updateFormStatus(true);
+
+      if (!allValid) {
+        orderBtn.classList.remove("shake");
+        void orderBtn.offsetWidth;
+        orderBtn.classList.add("shake");
+        if (firstInvalidInput) {
+          firstInvalidInput.scrollIntoView({ behavior: "smooth", block: "center" });
+          firstInvalidInput.focus();
+        }
+        return;
+      }
+
+      const total = UNIT_PRICE * quantity;
+      const name = fields.name.input.value.trim();
+      const phone = fields.phone.input.value.trim();
+      const city = fields.city.input.value.trim();
+      const address = fields.address.input.value.trim();
+      const note = document.getElementById("customerNote").value.trim();
+
+      let message = `Salam MACHIB7ALHOM ! 🔥\n`;
+      message += `Je souhaite commander le Hoodie *NIGHT SHIFT (ماشي بحالهم)* :\n\n`;
+      message += `📦 *DÉTAILS DE LA COMMANDE*\n`;
+      message += `▪ Produit : Hoodie Night Shift (Washed Charcoal)\n`;
+      message += `▪ Taille : *${selectedSize}*\n`;
+      message += `▪ Quantité : *${quantity}*\n`;
+      message += `▪ Total à payer : *${total} DH* (Paiement à la livraison)\n\n`;
+      message += `📍 *INFOS DE LIVRAISON*\n`;
+      message += `▪ Nom complet : ${name}\n`;
+      message += `▪ Téléphone : ${phone}\n`;
+      message += `▪ Ville : ${city}\n`;
+      message += `▪ Adresse : ${address}\n`;
+      if (note) message += `▪ Remarque : ${note}\n`;
+      message += `\nMerci de confirmer ma commande !`;
+
+      const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(url, "_blank");
+    }
+
+    orderBtn.addEventListener("click", handleOrderSubmit);
+    mobileBtn.addEventListener("click", handleOrderSubmit);
+
+    // === MODALS (SIZE GUIDE + LIGHTBOX) ===
+    const sizeModal = document.getElementById("sizeModal");
+    document.getElementById("openSizeGuide").addEventListener("click", () => sizeModal.classList.add("open"));
+    document.getElementById("closeSizeModal").addEventListener("click", () => sizeModal.classList.remove("open"));
+    sizeModal.addEventListener("click", (e) => {
+      if (e.target === sizeModal) sizeModal.classList.remove("open");
+    });
+
+    const lightboxModal = document.getElementById("lightboxModal");
+    const lightboxImg = document.getElementById("lightboxImg");
+
+    function openLightbox(src) {
+      lightboxImg.src = src;
+      lightboxModal.classList.add("open");
+    }
+
+    document.getElementById("mainImageBox").addEventListener("click", () => {
+      openLightbox(mainImage.src);
+    });
+
+    document.getElementById("closeLightbox").addEventListener("click", () => lightboxModal.classList.remove("open"));
+    lightboxModal.addEventListener("click", (e) => {
+      if (e.target === lightboxModal) lightboxModal.classList.remove("open");
+    });
+
+    // Init
+    updateTotals();
+  </script>
+</body>
+</html>
